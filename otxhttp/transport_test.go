@@ -760,7 +760,7 @@ func TestNewTransport(t *testing.T) {
 		// provider the transport handed over.
 		spans := h.spans.Ended()
 		require.Len(t, spans, 1)
-		require.Equal(t, "HTTP GET", spans[0].Name())
+		require.Equal(t, "GET", spans[0].Name())
 		require.Equal(t, trace.SpanKindClient, spans[0].SpanKind())
 		require.False(t, spans[0].Parent().IsValid(), "there was no parent span to inherit from")
 
@@ -800,7 +800,7 @@ func TestNewTransport(t *testing.T) {
 
 		ended := h.spans.Ended()
 		require.Len(t, ended, 2)
-		require.Equal(t, "HTTP GET", ended[0].Name())
+		require.Equal(t, "GET", ended[0].Name())
 		require.Equal(t, trace.SpanKindClient, ended[0].SpanKind())
 		require.Equal(t, "caller", ended[1].Name())
 	})
