@@ -113,7 +113,7 @@ func TestEndToEnd(t *testing.T) {
 
 		// The trace crosses the wire: the server span is a child of the client
 		// span, in the trace the caller started.
-		client_span := spanNamed(t, client.spans.Ended(), "HTTP GET")
+		client_span := spanNamed(t, client.spans.Ended(), "GET")
 		require.Equal(t, trace.SpanKindClient, client_span.SpanKind())
 		require.Equal(t, span.SpanContext().SpanID(), client_span.Parent().SpanID())
 

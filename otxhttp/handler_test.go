@@ -149,14 +149,14 @@ func TestNewMiddleware(t *testing.T) {
 		// this one would only ever see the scope of the Otx itself.
 		require.Contains(t, meter.scopeNames(), otelhttp.ScopeName)
 		require.Contains(t, meter.instrumentNames(), "http.server.request.duration")
-		require.Contains(t, meter.instrumentNames(), "http.server.response.body.size")
+		// otelhttp v0.73 made the body.size metrics opt-in (OTEL_GO_X_HTTP_METRICS_OPTIN); the
+		// sizes are still on the otx's own log records (server_test.go).
+		require.NotContains(t, meter.instrumentNames(), "http.server.response.body.size")
 
 		durations := meter.valuesOf("http.server.request.duration")
 		require.Len(t, durations, 1, "one request, one duration")
 		require.GreaterOrEqual(t, durations[0], held.Seconds(), "the duration is in seconds and covers the handler")
 		require.LessOrEqual(t, durations[0], whole.Seconds())
-
-		require.Equal(t, []float64{float64(len("hello"))}, meter.valuesOf("http.server.response.body.size"))
 	})
 }
 
