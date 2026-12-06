@@ -84,13 +84,14 @@ func TestNewConsoleOutput(t *testing.T) {
 
 		out := runChild(t)
 		require.Contains(t, out, `"Name":"op"`)
-		require.Contains(t, out, `"Body":{"Type":"STRING","Value":"hello"}`)
+		// stdoutlog v1 prints a string body as the bare value.
+		require.Contains(t, out, `"Body":"hello"`)
 		require.Contains(t, out, `"Name":"requests"`)
 
 		// What it prints is the whole record, resource and scope included, so
 		// a console exporter is configured like any other and not handed a
 		// bare span.
-		require.Contains(t, out, `"Value":"checkout"`)
+		require.Contains(t, out, `"service.name":"checkout"`)
 		require.Contains(t, out, `"telemetry.sdk.language"`)
 		require.Contains(t, out, `"Name":"github.com/lesomnus/otx"`)
 
