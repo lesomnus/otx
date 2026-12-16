@@ -3,7 +3,7 @@ module github.com/lesomnus/otx/otxgrpc
 go 1.26.0
 
 require (
-	github.com/lesomnus/otx v0.0.0-20261130071536-af9e5d691b5a
+	github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.73.0
 	go.opentelemetry.io/otel v1.48.0
@@ -11,7 +11,7 @@ require (
 	go.opentelemetry.io/otel/sdk v1.48.0
 	go.opentelemetry.io/otel/sdk/log v1.48.0
 	go.opentelemetry.io/otel/trace v1.48.0
-	google.golang.org/grpc v1.85.0
+	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
 )
 
