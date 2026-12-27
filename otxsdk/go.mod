@@ -5,7 +5,7 @@ go 1.26.0
 replace github.com/lesomnus/otx => ../
 
 require (
-	github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a
+	github.com/lesomnus/otx v0.0.0-20261216153014-2e0be8e6d728
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.24.0
